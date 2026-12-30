@@ -120,7 +120,7 @@ missing_libraries() {
   elif command -v dnf >/dev/null 2>&1; then
     say "On Fedora: sudo dnf install alsa-lib vulkan-loader mesa-vulkan-drivers libxkbcommon-x11 openblas"
   elif command -v pacman >/dev/null 2>&1; then
-    say "On Arch: sudo pacman -S --needed alsa-lib vulkan-icd-loader libxkbcommon-x11 openblas"
+    say "On Arch: sudo pacman -S --needed alsa-lib vulkan-icd-loader libxkbcommon-x11 openblas openssl-3"
   fi
 }
 
