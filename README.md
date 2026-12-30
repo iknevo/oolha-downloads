@@ -19,8 +19,9 @@ curl -fsSL https://iknevo.github.io/oolha-downloads/install.sh | sh
 irm https://iknevo.github.io/oolha-downloads/install.ps1 | iex
 ```
 
-Run the same command again to update. Windows and Linux are early: neither has
-been tried with real speech yet.
+On a Mac, Oolha updates itself: choose **Restart to Update** in its menu. On
+Windows and Linux, or from version 3.9.2 or older, run the same command again.
+Windows and Linux are early: neither has been tried with real speech yet.
 
 The Mac app is also under
 [Releases](https://github.com/iknevo/oolha-downloads/releases/latest). macOS
