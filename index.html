@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oolha: speak Egyptian Arabic, type English</title>
 <meta name="description" content="Oolha is dictation for people who speak Egyptian Arabic mixed with English. Hold a key, speak, and clean English is typed where your cursor is. For macOS, Windows and Linux.">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-/* Pearl is the app's indicator while you speak, blue while it writes. */
-:root{color-scheme:dark;--bg:#0a0a0a;--panel:#161616;--card:#1c1c1c;--line:#2a2a2a;--ink:#f5f5f5;--soft:#a6a6a6;--pearl:#e3dccb;--blue:#8fb0ff}
+/* The app's colours. Pearl is its indicator while you speak, sky blue while it writes. */
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#101318;--card:#141a29;--line:#20293f;--ink:#eeefe8;--soft:#abb4c4;--pearl:#e3dccb;--blue:#759ed8;--cobalt:#1d48a4}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"SF Arabic","Segoe UI","Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:linear-gradient(#0b0d1200 40%,var(--bg)) top/100% 940px no-repeat,url(backdrop.jpg) top/max(100%,1200px) 940px no-repeat,var(--bg);color:var(--ink);font:17px/1.6 Inter,"SF Arabic","Segoe UI","Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,pre{margin:0;padding:0}
 ul,ol{list-style:none}
 a{color:inherit;text-underline-offset:4px}
@@ -38,9 +38,9 @@ nav a:hover{color:var(--ink)}
 .hero div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 56px;margin-top:clamp(22px,3vw,34px)}
 .hero .soft{flex:0 1 580px}
 .hero p{font-size:19px;line-height:1.5}
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid #3a3a3a;border-top-color:#4a4a4a;border-radius:10px;background:linear-gradient(#2b2b2b,#222);font-size:16px;font-weight:560;text-decoration:none;white-space:nowrap}
-.button:hover{background:linear-gradient(#353535,#2a2a2a)}
-.button.main{background:var(--ink);border-color:var(--ink);color:#0a0a0a}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid #33415f;border-top-color:#435375;border-radius:10px;background:linear-gradient(#222c44,#1a2235);font-size:16px;font-weight:560;text-decoration:none;white-space:nowrap}
+.button:hover{background:linear-gradient(#2b3856,#202a42)}
+.button.main{background:var(--ink);border-color:var(--ink);color:#101318}
 .button.main:hover{background:#fff}
 
 .voice{margin-top:clamp(44px,6vw,76px);padding-bottom:clamp(56px,7vw,92px);text-align:center;overflow-x:clip}
@@ -49,9 +49,9 @@ nav a:hover{color:var(--ink)}
 .said span.unsaid{opacity:.2}
 .scene{position:relative;display:grid;justify-items:center;margin-top:clamp(24px,3vw,36px);padding-block:26px 30px}
 .scene .wave{position:absolute;top:50%;left:50%;width:100vw;max-width:none;height:clamp(170px,20vw,250px);transform:translate(-50%,-50%)}
-.note{position:relative;width:min(620px,100%);border:1px solid #333;border-radius:14px;background:#141414;box-shadow:0 0 0 10px #0a0a0ab0,0 34px 80px #000d;text-align:left}
+.note{position:relative;width:min(620px,100%);border:1px solid #2b3856;border-radius:14px;background:#101526;box-shadow:0 0 0 10px #0b0d12b0,0 34px 80px #000d;text-align:left}
 .bar{display:flex;align-items:center;gap:7px;height:42px;padding:0 16px;border-bottom:1px solid var(--line);color:var(--soft);font-size:14px;font-weight:540}
-.bar i{width:11px;height:11px;border-radius:50%;background:#383838}
+.bar i{width:11px;height:11px;border-radius:50%;background:#33415f}
 .bar span{margin:auto;transform:translateX(-23px)}
 .to{padding:11px 22px;border-bottom:1px solid var(--line);color:var(--soft);font-size:15px}
 .to b{margin-left:6px;color:var(--ink);font-weight:540}
@@ -65,15 +65,15 @@ nav a:hover{color:var(--ink)}
 [data-state=speaking] .live,[data-state=writing] .live{opacity:1;transform:none}
 .voice .hold{margin:clamp(20px,2.4vw,30px) auto 0}
 .hold{display:grid;justify-items:center;gap:14px;border:0;padding:6px;background:none;color:var(--soft);font-size:14px;touch-action:none;user-select:none;-webkit-user-select:none}
-.key,kbd{display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:linear-gradient(#303030,#212121);box-shadow:inset 0 1px #484848,0 0 0 1px #0004,0 3px 0 #050505;color:var(--ink);font:560 14px/1 Inter,system-ui,sans-serif}
+.key,kbd{display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:linear-gradient(#283350,#1a2235);box-shadow:inset 0 1px #435375,0 0 0 1px #0004,0 3px 0 #05070c;color:var(--ink);font:560 14px/1 Inter,system-ui,sans-serif}
 .hold small{font-size:15px}
-.hold .key{gap:9px;min-width:132px;height:60px;padding:0 20px;border-radius:14px;font-size:18px;box-shadow:inset 0 1px #505050,0 0 0 1px #000,0 7px 0 #050505,0 18px 30px #000a;transition:transform .09s,box-shadow .09s}
-.hold.down .key{transform:translateY(6px);box-shadow:inset 0 1px #3a3a3a,0 0 0 1px #000,0 1px 0 #050505,0 0 44px #e3dccb40}
+.hold .key{gap:9px;min-width:132px;height:60px;padding:0 20px;border-radius:14px;font-size:18px;box-shadow:inset 0 1px #4a5b80,0 0 0 1px #000,0 7px 0 #05070c,0 18px 30px #000a;transition:transform .09s,box-shadow .09s}
+.hold.down .key{transform:translateY(6px);box-shadow:inset 0 1px #33415f,0 0 0 1px #000,0 1px 0 #05070c,0 10px 44px #e3dccb40}
 kbd{min-width:28px;height:28px;padding:0 8px}
 
 section{padding-block:clamp(56px,8vw,112px);border-top:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;margin-top:44px}
-.capsule{display:inline-flex;align-items:center;height:52px;padding:0 20px;margin-bottom:20px;border-radius:26px;background:#101010;border:1px solid var(--line);box-shadow:inset 0 1px #ffffff12,0 12px 28px #0008}
+.capsule{display:inline-flex;align-items:center;height:52px;padding:0 20px;margin-bottom:20px;border-radius:26px;background:#0d111c;border:1px solid var(--line);box-shadow:inset 0 1px #ffffff12,0 12px 28px #0008}
 .capsule canvas{width:160px;height:36px}
 .shot{margin-top:56px;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
 
@@ -84,8 +84,8 @@ section{padding-block:clamp(56px,8vw,112px);border-top:1px solid var(--line)}
 .row p{font-size:16px;line-height:1.5;margin-top:2px;max-width:66ch}
 .features{margin-top:40px}
 .bit{flex:none;display:flex;gap:6px;align-items:center;font-size:15px;font-weight:540}
-.tag{padding:3px 8px;border-radius:5px;background:#2d2d2d;border:1px solid #3c3c3c;color:var(--soft);font-size:13px;font-weight:540;white-space:nowrap}
-.select{padding:9px 12px;border:1px solid #333;border-radius:9px;background:#141414;gap:14px}
+.tag{padding:3px 8px;border-radius:5px;background:#202a42;border:1px solid #33415f;color:var(--soft);font-size:13px;font-weight:540;white-space:nowrap}
+.select{padding:9px 12px;border:1px solid #2b3856;border-radius:9px;background:#0d111c;gap:14px}
 s{color:var(--soft)}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 72px;align-items:center}
@@ -94,12 +94,12 @@ s{color:var(--soft)}
 .stay .row:first-child b{color:var(--pearl)}
 .stay .row:last-child b{color:var(--blue)}
 
-#download{background:#0d0d0d}
-.window{display:grid;grid-template-columns:216px minmax(0,1fr);margin-top:40px;padding:8px;border:1px solid #303030;border-radius:18px;background:#080808;box-shadow:0 40px 90px #000c}
+#download{background:#0d111c}
+.window{display:grid;grid-template-columns:216px minmax(0,1fr);margin-top:40px;padding:8px;border:1px solid #2b3856;border-radius:18px;background:#0a0e1b;box-shadow:0 40px 90px #000c}
 .tabs{display:flex;flex-direction:column;gap:4px;padding:10px 12px 10px 4px}
 .tabs button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--soft);font-size:16px;font-weight:540;text-align:left}
 .tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected=true]{background:#212121;color:var(--ink)}
+.tabs button[aria-selected=true]{background:#202a42;color:var(--ink)}
 .tabs svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tabs [aria-selected=true] svg{color:var(--blue)}
 .pane{border:1px solid var(--line);border-radius:12px;background:var(--panel)}
@@ -258,7 +258,7 @@ html:not(.js) .window{display:block}
 const $ = (q, from = document) => [...from.querySelectorAll(q)];
 
 // The app's recording indicator: two braided traces lighting a field of dots.
-const PEARL = [227, 220, 203], BLUE = [143, 176, 255];
+const PEARL = [227, 220, 203], BLUE = [117, 158, 216];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let held = false, energy = .75, cool = 0;
 const scopes = $('canvas[data-mode]').map(el => ({ el, seen: true, ctx: el.getContext('2d') }));
