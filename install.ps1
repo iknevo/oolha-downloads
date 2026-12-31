@@ -51,6 +51,8 @@ function Install-Oolha {
 
     New-Item -ItemType Directory -Force $folder | Out-Null
     Copy-Item (Join-Path $new '*') $folder -Recurse -Force
+    # What an update made in the app may have left beside it.
+    Get-ChildItem (Split-Path $folder) -Directory -Force -Filter '.Oolha-update-*' | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 
     $shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'Oolha.lnk'
     $link = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
@@ -78,6 +80,7 @@ Remove-Item 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Oolha' -R
 foreach ($name in 'Oolha.exe', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'uninstall.ps1') {
   Remove-Item (Join-Path $folder $name) -Force -ErrorAction SilentlyContinue
 }
+Get-ChildItem (Split-Path $folder) -Directory -Force -Filter '.Oolha-update-*' | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 Set-Location ([IO.Path]::GetTempPath())
 if (-not (Get-ChildItem $folder)) { Remove-Item $folder }
 '@ | Set-Content $remove -Encoding UTF8

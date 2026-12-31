@@ -148,6 +148,8 @@ install_linux() {
   cp -R "$work/new/oolha" "$folder.new"
   rm -rf "$folder"
   mv "$folder.new" "$folder"
+  # What an update made in the app may have left beside it.
+  rm -rf "$HOME/.local/opt/.Oolha-update-"*
   if [ ! -e "$bin/oolha" ] || [ -L "$bin/oolha" ]; then
     ln -sfn "$folder/oolha" "$bin/oolha"
   else
@@ -183,7 +185,7 @@ uninstall_linux() {
   data="${XDG_DATA_HOME:-$HOME/.local/share}"
   [ -e "$folder" ] || fail "it is not in $folder."
   quit_running "$folder/oolha"
-  rm -rf "$folder"
+  rm -rf "$folder" "$HOME/.local/opt/.Oolha-update-"*
   [ "$(readlink "$HOME/.local/bin/oolha" 2>/dev/null)" != "$folder/oolha" ] || rm -f "$HOME/.local/bin/oolha"
   for entry in "$data/applications/$id.desktop" "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/$id.desktop"; do
     if grep -qs '^X-Oolha-Managed=true' "$entry"; then rm -f "$entry"; fi
